@@ -201,7 +201,8 @@ _TITLE_PREFIX = re.compile(
     r"فرصه عمل|فرصة عمل|فرصه استشاريه|فرصة استشارية|شاغر وظيفي|job opportunity|vacancy announcement|vacancy|we are hiring|hiring)\s*[:：\-–|]*\s*", re.I)
 _BIMUSAMMA = re.compile(r"(?:بمسمى|بمسمّى|بمسمي|بعنوان|لشغل وظيفه|لشغل وظيفة|لشغل منصب|لشغل شاغر|لشغل الشاغر|لشغل|لوظيفه|لوظيفة)\s*[:：]?\s*[\"“«']?([^\n\"”»']{3,90})")
 _HAJA = re.compile(r"عن\s+(?:حاجتها|حاجته|رغبتها|رغبته)\s+(?:[إا]ل[ىي]\s+|في\s+|لـ?|ب)?\s*(?:تعيين|توظيف|استقطاب|التعاقد مع|لتعاقد مع|تعاقد مع|لتوظيف)?\s*([^\n]{3,90})")
-_INVIS = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+_INVIS = re.compile(r"[\u200b-\u200f\u202a-\u202e\u2060\u2066-\u2069\ufeff]")
+_HARAKAT = re.compile(r"[\u064B-\u0652\u0640]")
 
 
 def clean_title(t: str):
@@ -261,7 +262,7 @@ def _title_score(line: str, idx: int) -> int:
 
 
 def find_title(text: str):
-    text = _INVIS.sub(" ", text or "")
+    text = _HARAKAT.sub("", _INVIS.sub(" ", text or ""))
     m = _LABEL_TITLE.search(text)
     if m and clean_title(m.group(1)):
         return clean_title(m.group(1))
