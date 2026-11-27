@@ -3,7 +3,7 @@ name: Build APK
 on:
   push:
     branches: [ main ]
-    paths-ignore: [ "collector/sources.yml", "collector/overrides.yml", "**.md" ]
+    paths-ignore: [ "collector/**", "docs/**", "**.md", ".github/workflows/collect.yml" ]
   workflow_dispatch:
 
 permissions:

@@ -128,7 +128,7 @@ _LABEL_TITLE = re.compile(
     r"\s*[:：\-–]\s*(.{3,120})$", re.I | re.M)
 _LABEL_ORG = re.compile(
     r"^\s*[#*•\-]*\s*(?:organi[sz]ation|organi[sz]ation name|company|employer|agency|ngo|hiring organi[sz]ation"
-    r"|المنظمه|المنظمة|اسم المنظمه|اسم المنظمة|الجهه|الجهة|الشركه|الشركة|الجمعيه|الجمعية|المؤسسه|المؤسسة)"
+    r"|المنظمه|المنظمة|اسم المنظمه|اسم المنظمة|اسم الجهه|اسم الجهة|الجهه|الجهة|الشركه|الشركة|الجمعيه|الجمعية|المؤسسه|المؤسسة)"
     r"\s*[:：\-–]\s*(.{2,100})$", re.I | re.M)
 _LABEL_LOC = re.compile(
     r"^\s*[#*•\-]*\s*(?:location|duty station|work location|place of work|based in|city"
@@ -186,19 +186,100 @@ def _first_title_line(text: str):
     return None
 
 
+_ROLE_WORDS = [
+    "officer", "coordinator", "manager", "assistant", "specialist", "engineer", "director", "advisor", "adviser", "supervisor",
+    "worker", "consultant", "analyst", "lead", "head of", "associate", "technician", "teacher", "trainer", "facilitator", "nurse",
+    "doctor", "pharmacist", "accountant", "developer", "designer", "driver", "guard", "translator", "intern", "volunteer",
+    "مسؤول", "منسق", "مدير", "مساعد", "موظف", "مهندس", "اخصائي", "اختصاصي", "مشرف", "مستشار", "استشاري", "محاسب", "مطور",
+    "مبرمج", "مصمم", "مدرب", "ميسر", "معلم", "مدرس", "طبيب", "ممرض", "صيدلاني", "قابله", "سائق", "حارس", "مترجم", "مدخل",
+    "عامل", "باحث", "فني", "رئيس", "قائد", "امين", "منشط", "مندوب", "مراقب", "خبير", "متطوع", "متدرب", "سكرتير",
+]
+_ROLE_NORM = [normalize(w) for w in _ROLE_WORDS]
+_TITLE_PREFIX = re.compile(
+    r"^(?:\(?\s*(?:اعاده نشر|إعادة نشر|re-?advertisement|readvertisement|readvertsiment|re-?posted|repost)\s*\)?\s*[-–:|]?\s*)"
+    r"|^(?:اعلان توظيف|إعلان توظيف|اعلان شاغر وظيفي|إعلان شاغر وظيفي|اعلان عن شاغر وظيفي|إعلان عن شاغر وظيفي|اعلان وظيفي|إعلان وظيفي|"
+    r"فرصه عمل|فرصة عمل|فرصه استشاريه|فرصة استشارية|شاغر وظيفي|job opportunity|vacancy announcement|vacancy|we are hiring|hiring)\s*[:：\-–|]*\s*", re.I)
+_BIMUSAMMA = re.compile(r"(?:بمسمى|بمسمّى|بمسمي|بعنوان|لشغل وظيفه|لشغل وظيفة|لشغل منصب|لوظيفه|لوظيفة)\s*[:：]?\s*[\"“«']?([^\n\"”»']{3,90})")
+_HAJA = re.compile(r"عن\s+(?:حاجتها|حاجته|رغبتها|رغبته)\s+(?:[إا]ل[ىي]\s+|لـ?|ب)?\s*(?:تعيين|توظيف|استقطاب|التعاقد مع)?\s*([^\n]{3,90})")
+_INVIS = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
+
+
+def clean_title(t: str):
+    if not t:
+        return None
+    t = _INVIS.sub("", t)
+    for _ in range(3):
+        t2 = _TITLE_PREFIX.sub("", _strip_line(t))
+        if t2 == t:
+            break
+        t = t2
+    t = _strip_line(t.strip("\"“”«»'"))
+    return t if len(t) >= 3 else None
+
+
+def _has_role(line: str) -> bool:
+    n = normalize(line)
+    if any(contains_term(n, w) for w in _ROLE_NORM):
+        return True
+    return taxonomy.classify(line) != ["other"]
+
+
+def _title_score(line: str, idx: int) -> int:
+    n = normalize(line)
+    sc = 0
+    if _has_role(line):
+        sc += 5
+    if len(line) > 90:
+        sc -= 3
+    if re.match(r"^(منظمه|جمعيه|مؤسسه|الهيئه|هيئه|شركه|اسم الجهه|الجهه|organization|company)\b", n) and not any(contains_term(n, w) for w in _ROLE_NORM):
+        sc -= 4
+    if re.match(r"^(تعلن|يعلن|يسر|تسر|نعلن|اعلان|announcement)", n):
+        sc -= 2
+    gov, country, _ = taxonomy.locate(line)
+    if (gov or country) and len(line) < 70 and not _has_role(line):
+        sc -= 4
+    if re.search(r"(deadline|اخر موعد|تاريخ|للتقديم|apply|http|واتس|whatsapp|\+?\d{7,})", n):
+        sc -= 4
+    if re.fullmatch(r"[\d\W_]+", line):
+        sc -= 10
+    return sc - idx // 3
+
+
 def find_title(text: str):
-    m = _LABEL_TITLE.search(text or "")
+    text = _INVIS.sub("", text or "")
+    m = _LABEL_TITLE.search(text)
+    if m and clean_title(m.group(1)):
+        return clean_title(m.group(1))
+    m = _LOOKING_FOR.search(text)
     if m:
-        return _strip_line(m.group(1))
-    m = _LOOKING_FOR.search(text or "")
-    if m:
-        return _strip_line(m.group(2))
-    m = _WANTED.search(text or "")
-    if m:
-        t = _strip_line(m.group(1))
-        if t:
+        t = clean_title(m.group(2))
+        if t and not re.fullmatch(r"(?i)(for|a|an)?\s*:?", t):
             return t
-    return _first_title_line(text)
+    for rx in (_BIMUSAMMA, _HAJA):
+        m = rx.search(text)
+        if m:
+            cand = clean_title(m.group(1))
+            if cand and _has_role(cand):
+                return cand
+    m = _WANTED.search(text)
+    if m:
+        t = clean_title(m.group(1))
+        if t and _has_role(t):
+            return t
+    best, best_sc = None, -99
+    for i, ln in enumerate([l for l in text.split("\n") if l.strip()][:14]):
+        if URL_RE.search(ln):
+            continue
+        c = clean_title(re.sub(r"#\S+", " ", ln))
+        if not c or len(c) > 120:
+            continue
+        nc = normalize(c)
+        if re.match(r"^(السلام|مرحبا|hello|dear|good morning|صباح)", nc):
+            continue
+        sc = _title_score(c, i)
+        if sc > best_sc:
+            best, best_sc = c, sc
+    return best
 
 
 def find_org(text: str):
@@ -422,7 +503,7 @@ def extract(raw: RawPost, src: dict, now: datetime = None):
         except ValueError:
             pass
 
-    title = _strip_line(raw.title) if raw.title else find_title(text)
+    title = clean_title(raw.title) if raw.title else find_title(text)
     if not title:
         return None
     org = _strip_line(raw.org) if raw.org else (find_org(text) or src.get("default_org"))

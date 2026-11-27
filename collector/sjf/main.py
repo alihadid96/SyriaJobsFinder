@@ -31,6 +31,7 @@ from .enrich import Llm, ocr_images
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = 1
+EXTRACTOR_VERSION = 2   # bump to re-extract everything with improved rules
 KEEP_EXPIRED_DAYS = 21
 KEEP_UNDATED_DAYS = 45
 MAX_FAILS_BEFORE_UNAVAILABLE = 3
@@ -62,7 +63,8 @@ def due(src, sstate, now, force):
     return now - datetime.fromisoformat(last) >= timedelta(minutes=interval) - timedelta(minutes=2)
 
 
-def collect_source(src, sstate, http, llm, now, jobs, details):
+def collect_source(src, sstate, http, llm, now, jobs, details, first_seen=None):
+    first_seen = first_seen or {}
     cls = REGISTRY.get(src["type"])
     if cls is None:
         raise ValueError(f"unknown source type {src['type']}")
@@ -102,6 +104,7 @@ def collect_source(src, sstate, http, llm, now, jobs, details):
             job["first_seen"] = old.get("first_seen", job["first_seen"])
             updated += 1
         else:
+            job["first_seen"] = first_seen.get(jid) or job["first_seen"]
             new += 1
         jobs[jid] = job
         details[jid] = det
@@ -152,6 +155,14 @@ def main(argv=None):
     cfg = load_yaml(a.sources, {"sources": []})
     ov = load_yaml(a.overrides, {})
     st = load_state(a.state)
+    if st.get("extractor") != EXTRACTOR_VERSION:
+        # re-collect with the new rules but keep when each job was first discovered
+        st["first_seen"] = {jid: j.get("first_seen") for jid, j in st["jobs"].items()} | st.get("first_seen", {})
+        st["jobs"], st["details"] = {}, {}
+        for s_ in st["sources"].values():
+            s_.pop("conn", None)
+            s_.pop("last_run", None)
+        st["extractor"] = EXTRACTOR_VERSION
     jobs, details = st["jobs"], st["details"]
     http = Http(delay=float(cfg.get("request_delay_seconds", 1.5)))
     llm = Llm(budget=int(cfg.get("llm_budget_per_run", 40)))
@@ -168,7 +179,7 @@ def main(argv=None):
             continue
         t0 = time.time()
         try:
-            n, u, s = collect_source(src, sstate, http, llm, now, jobs, details)
+            n, u, s = collect_source(src, sstate, http, llm, now, jobs, details, st.get("first_seen"))
             sstate.update(last_ok=now.isoformat(), fails=0, last_error=None)
             run["sources"][sid] = {"ok": True, "new": n, "updated": u, "skipped": s, "secs": round(time.time() - t0, 1)}
             log.info("%s: %d new, %d updated, %d not jobs", sid, n, u, s)
@@ -181,6 +192,8 @@ def main(argv=None):
         sstate["last_run"] = now.isoformat()
 
     pruned = prune(jobs, details, today)
+    if st.get("first_seen"):
+        st["first_seen"] = {k: v for k, v in st["first_seen"].items() if k in jobs}
     unavailable = {sid for sid, s in st["sources"].items() if int(s.get("fails", 0)) >= MAX_FAILS_BEFORE_UNAVAILABLE}
     for j in jobs.values():
         j["source_unavailable"] = j["source"] in unavailable or None

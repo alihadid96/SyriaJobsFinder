@@ -40,10 +40,11 @@ def classify(title: str, body: str = "", hints=()) -> list:
             continue
         if any(contains_term(nt, k) for k in c["_kw"]) or any(p.search(title or "") for p in c["_cs"]):
             found.append(c["id"])
-    for h in hints or ():
-        cid = map_hint(h)
-        if cid and cid not in found:
-            found.append(cid)
+    if not found:
+        for h in hints or ():
+            cid = map_hint(h)
+            if cid and cid not in found:
+                found.append(cid)
     if not found and body:
         nb = normalize(body[:1500])
         scores = []

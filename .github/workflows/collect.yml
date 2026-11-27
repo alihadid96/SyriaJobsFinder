@@ -41,6 +41,11 @@ jobs:
           pip install -r collector/requirements.txt
           sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara > /dev/null || echo "OCR unavailable this run"
 
+      - name: Collector tests
+        if: github.event_name == 'push'
+        working-directory: collector
+        run: python -m pytest -q tests -p no:warnings
+
       - name: Restore collector state from the data branch
         run: |
           mkdir -p /tmp/prev

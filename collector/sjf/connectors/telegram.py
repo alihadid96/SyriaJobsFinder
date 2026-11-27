@@ -31,8 +31,9 @@ class Telegram(Connector):
 
     def fetch(self):
         ch = self.cfg["channel"].lstrip("@").split("/")[-1]
-        pages = int(self.cfg.get("pages", 2))
         last_seen = int(self.state.get("last_post", 0))
+        # first run (or after a reset) reads further back to fill the list
+        pages = int(self.cfg.get("pages", 2)) if last_seen else int(self.cfg.get("initial_pages", 6))
         before = None
         newest = last_seen
         for _ in range(pages):

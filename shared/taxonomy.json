@@ -71,7 +71,7 @@
       "case_sensitive": [],
       "keywords": [
         "administrative", "administration", "admin assistant", "admin officer", "office manager", "receptionist", "secretary",
-        "operations assistant", "office assistant", "data entry", "clerk",
+        "operations assistant", "office assistant", "data entry", "clerk", "مدخل بيانات", "مدخله بيانات",
         "اداري", "اداريه", "سكرتير", "سكرتيره", "سكرتاريا", "موظف استقبال", "استقبال", "مدير مكتب", "ادخال بيانات", "مساعد اداري"
       ]
     },
@@ -104,7 +104,7 @@
       "keywords": [
         "protection", "child protection", "gbv", "gender based violence", "case worker", "case management", "case manager",
         "community mobilizer", "community mobiliser", "social worker", "protection monitor", "psychosocial", "pss", "psea",
-        "community outreach", "outreach", "safeguarding", "legal aid", "community engagement", "cash and voucher", "livelihoods",
+        "community outreach", "outreach", "community center", "community centre", "مركز مجتمعي", "safeguarding", "legal aid", "community engagement", "cash and voucher", "livelihoods",
         "food security", "fsl", "humanitarian", "emergency response",
         "حمايه", "الحمايه", "حمايه الطفل", "حمايه الطفوله", "عنف قائم على النوع", "العنف القائم على النوع الاجتماعي", "اداره حاله",
         "مدير حاله", "عامل حاله", "عامل اجتماعي", "اخصائي اجتماعي", "مرشد اجتماعي", "دعم نفسي", "الدعم النفسي", "توعيه",
@@ -174,7 +174,7 @@
     {
       "id": "security", "en": "Security & Safety", "ar": "الأمن والسلامة", "icon": "security",
       "case_sensitive": [],
-      "keywords": ["security officer", "security assistant", "security manager", "safety and security", "safety officer", "guard", "access officer", "humanitarian access", "مسؤول امن", "الامن والسلامه", "امن وسلامه", "حارس", "حراسه", "سلامه مهنيه"]
+      "keywords": ["security officer", "security assistant", "security & liaison", "security and liaison", "liaison officer", "security focal point", "security advisor", "security coordinator", "security focal", "security manager", "safety and security", "safety officer", "guard", "access officer", "humanitarian access", "مسؤول امن", "الامن والسلامه", "امن وسلامه", "حارس", "حراسه", "سلامه مهنيه"]
     },
     {
       "id": "consultancy", "en": "Consultancy", "ar": "الاستشارات", "icon": "handshake",
@@ -248,7 +248,7 @@
     ["cashier", "امين صندوق"],
     ["psychologist", "اخصائي نفسي"],
     ["sanitation", "wash", "مياه وصرف صحي"],
-    ["damascus", "دمشق", "الشام"],
+    ["damascus", "دمشق"],
     ["aleppo", "حلب"],
     ["homs", "حمص"],
     ["hama", "حماه"],
@@ -264,7 +264,7 @@
     ["quneitra", "القنيطره"]
   ],
   "governorates": [
-    {"id": "damascus", "en": "Damascus", "ar": "دمشق", "aliases": ["damascus", "دمشق", "الشام", "dimashq"]},
+    {"id": "damascus", "en": "Damascus", "ar": "دمشق", "aliases": ["damascus", "دمشق", "dimashq"]},
     {"id": "rural_damascus", "en": "Rural Damascus", "ar": "ريف دمشق", "aliases": ["rural damascus", "rif dimashq", "rif damascus", "damascus countryside", "ريف دمشق", "douma", "دوما", "jaramana", "جرمانا", "qudsaya", "قدسيا", "darayya", "داريا", "yabroud", "يبرود", "al-nabk", "nabk", "النبك", "qatana", "قطنا", "sahnaya", "صحنايا", "kiswah", "الكسوه", "zabadani", "الزبداني", "harasta", "حرستا", "sayyida zaynab", "السيده زينب", "eastern ghouta", "الغوطه"]},
     {"id": "aleppo", "en": "Aleppo", "ar": "حلب", "aliases": ["aleppo", "halab", "حلب", "azaz", "a'zaz", "اعزاز", "al-bab", "al bab", "الباب", "afrin", "عفرين", "jarablus", "جرابلس", "manbij", "منبج", "atarib", "الاتارب", "kobani", "ain al-arab", "عين العرب", "mare'", "مارع", "akhtarin", "اخترين"]},
     {"id": "homs", "en": "Homs", "ar": "حمص", "aliases": ["homs", "حمص", "palmyra", "tadmur", "تدمر", "qusayr", "القصير", "talkalakh", "تلكلخ", "rastan", "الرستن", "talbiseh", "تلبيسه"]},
