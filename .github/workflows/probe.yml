@@ -1,0 +1,24 @@
+name: Probe site
+on:
+  workflow_dispatch:
+    inputs:
+      urls:
+        description: "space-separated URLs"
+        required: true
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir out && cd out
+          i=0
+          for u in ${{ inputs.urls }}; do
+            i=$((i+1))
+            curl -sSL -A "SyriaJobsFinderBot/1.0 (+https://github.com/${{ github.repository }})" -D h$i.txt -o p$i.html "$u" || echo "fail $u" > p$i.html
+            echo "$i $u" >> index.txt
+          done
+          git init -q -b probe && git config user.name ci && git config user.email ci@users.noreply.github.com
+          git add -A && git commit -q -m probe
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" probe:probe
