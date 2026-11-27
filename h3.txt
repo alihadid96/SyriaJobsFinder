@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+Date: Fri, 27 Nov 2026 23:29:43 GMT
+Server: Apache/2.4.34
+X-Powered-By: PHP/5.6.25
+Set-Cookie: PHPSESSID=pfapkqoq72im57bdqim5i407m7; path=/
+Expires: 0
+Cache-Control: must-revalidate, post-check=0, pre-check=0
+Pragma: public
+Set-Cookie: PHPSESSID=19i7rcco01avje93662600ssh2; path=/
+Cache-Control: private
+Content-Disposition: attachment; filename="7990783413.pdf";
+Content-Transfer-Encoding: binary
+Content-Length: 255284
+Content-Type: application/pdf
+

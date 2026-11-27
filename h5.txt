@@ -1,0 +1,25 @@
+HTTP/1.1 302 Found
+Date: Fri, 27 Nov 2026 23:29:44 GMT
+Server: Apache/2.4.34
+X-Powered-By: PHP/5.6.25
+Set-Cookie: PHPSESSID=ovbamtqif88tj0ig51hnl91oh0; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+Pragma: no-cache
+Set-Cookie: PHPSESSID=soh6ka59fcltvcsm6ef4712hi6; path=/
+Location: /ad/forCity.php?id=1
+Content-Length: 0
+Content-Type: text/html; charset=UTF-8
+
+HTTP/1.1 200 OK
+Date: Fri, 27 Nov 2026 23:29:44 GMT
+Server: Apache/2.4.34
+X-Powered-By: PHP/5.6.25
+Set-Cookie: PHPSESSID=ijb1o6dvi56ncmvec791gkn5l2; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+Pragma: no-cache
+Set-Cookie: PHPSESSID=jtqk1pc7vaujo16u23ip6haks7; path=/
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=UTF-8
+

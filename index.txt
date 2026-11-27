@@ -1,0 +1,5 @@
+1 https://www.job.sy/company/vacancy/view.php?id=52619
+2 https://www.job.sy/company/vacancy/view.php?id=52617
+3 https://www.job.sy/file/download.php?path=7990783413.pdf
+4 https://www.job.sy/ad/forCity.php?id=1&page=2
+5 https://www.job.sy/ad/forCity.php?id=1&lang=ar

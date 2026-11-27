@@ -1,0 +1,12 @@
+HTTP/1.1 200 OK
+Date: Fri, 27 Nov 2026 23:29:42 GMT
+Server: Apache/2.4.34
+X-Powered-By: PHP/5.6.25
+Set-Cookie: PHPSESSID=imbapjstrrdkjh9s6dtmotg325; path=/
+Expires: Thu, 19 Nov 1981 08:52:00 GMT
+Cache-Control: no-store, no-cache, must-revalidate, post-check=0, pre-check=0
+Pragma: no-cache
+Set-Cookie: PHPSESSID=ipk1sicbah7pi3cevvs169itm3; path=/
+Transfer-Encoding: chunked
+Content-Type: text/html; charset=UTF-8
+
