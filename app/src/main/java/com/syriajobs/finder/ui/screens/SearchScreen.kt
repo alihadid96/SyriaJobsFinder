@@ -70,13 +70,13 @@ fun SearchScreen(vm: MainViewModel, autoFocus: Boolean, openFilters: () -> Unit,
             )
             Row(Modifier.fillMaxWidth().padding(top = 8.dp), verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 BadgedBox(badge = { if (state.filters.count > 0) Badge { Text("${state.filters.count}") } }) {
-                    OutlinedButton(onClick = openFilters) {
+                    OutlinedButton(onClick = openFilters, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp)) {
                         Icon(Icons.Filled.Menu, null); Text("  " + s.t("Filters", "الفلاتر"))
                     }
                 }
                 Box {
-                    OutlinedButton(onClick = { sortOpen = true }) {
-                        Icon(Icons.Filled.List, null); Text("  " + s.sort(state.sort))
+                    OutlinedButton(onClick = { sortOpen = true }, contentPadding = androidx.compose.foundation.layout.PaddingValues(horizontal = 14.dp)) {
+                        Icon(Icons.Filled.List, null); Text("  " + s.sort(state.sort), maxLines = 1)
                     }
                     DropdownMenu(expanded = sortOpen, onDismissRequest = { sortOpen = false }) {
                         SortMode.entries.forEach { m ->

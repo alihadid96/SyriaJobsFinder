@@ -45,8 +45,8 @@ fun CategoriesScreen(vm: MainViewModel, openSearch: () -> Unit) {
     val jobs by vm.jobs.collectAsState()
     val counts = remember(jobs) { jobs.filter(Job::isOpen).flatMap { it.f.cats }.groupingBy { it }.eachCount() }
     LazyVerticalGrid(
-        columns = GridCells.Adaptive(150.dp), modifier = Modifier.fillMaxSize(),
-        contentPadding = PaddingValues(14.dp), horizontalArrangement = Arrangement.spacedBy(10.dp), verticalArrangement = Arrangement.spacedBy(10.dp)
+        columns = GridCells.Adaptive(140.dp), modifier = Modifier.fillMaxSize(),
+        contentPadding = PaddingValues(12.dp), horizontalArrangement = Arrangement.spacedBy(8.dp), verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         item(span = { GridItemSpan(maxLineSpan) }) {
             Text(s.t("Specializations", "التخصصات"), style = MaterialTheme.typography.headlineSmall, fontWeight = FontWeight.Bold)
@@ -87,7 +87,8 @@ fun SourcesScreen(vm: MainViewModel, openSearch: () -> Unit) {
             SourceRow(
                 emoji = when (g) { "telegram" -> "✈️"; "facebook" -> "📘"; "linkedin" -> "💼"; "un_ngo" -> "🇺🇳"; else -> "🌐" },
                 title = s.sourceKind(g),
-                subtitle = if (disabled) s.t("Not connected — no authorized public API yet", "غير مفعّل — لا توجد واجهة رسمية مسموحة بعد")
+                subtitle = if (disabled) (if (g == "websites") s.t("Coming soon — waiting for each site's permission", "قريباً — بانتظار إذن كل موقع")
+                    else s.t("Not connected — no authorized public API yet", "غير مفعّل — لا توجد واجهة رسمية مسموحة بعد"))
                 else s.t("$n open jobs", "$n وظيفة متاحة"),
                 enabled = n > 0
             ) { vm.searchWith(filters = Filters(sourceKinds = setOf(g), deadline = DeadlineFilter.OPEN), sort = SortMode.NEWEST); openSearch() }

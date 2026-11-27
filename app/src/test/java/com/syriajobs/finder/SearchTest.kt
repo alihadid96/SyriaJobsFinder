@@ -80,6 +80,15 @@ class SearchTest {
         assertEquals(setOf("8"), ids("", Filters(remoteOnly = true)))
     }
 
+    @Test fun titleMatchRanksFirst() {
+        val newer = Job.from(FeedJob(id = "n", title = "قائد فريق المسح غير الفني (NTS/EORE)", cats = listOf("meal", "protection"),
+            published = "2026-11-27T20:00:00Z", source = "t"), tx)
+        val older = Job.from(FeedJob(id = "o", title = "Readvertisement - MEAL Officer", cats = listOf("meal"),
+            published = "2026-11-20T08:00:00Z", deadline = today.plusDays(5).toString(), source = "r"), tx)
+        val r = engine.search(listOf(newer, older), "MEAL", Filters(), SortMode.RELEVANCE, today)
+        assertEquals(listOf("o", "n"), r.map { it.id })
+    }
+
     @Test fun status() {
         assertEquals(JobStatus.EXPIRED, jobs[5].status(today))
         assertEquals(JobStatus.CLOSING_TODAY, jobs[9].status(today))

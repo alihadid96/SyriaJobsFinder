@@ -96,9 +96,9 @@ class Str(val ar: Boolean) {
     }
 
     fun sort(m: SortMode) = when (m) {
-        SortMode.RELEVANCE -> t("Most relevant", "الأكثر صلة")
+        SortMode.RELEVANCE -> t("Relevance", "الأكثر صلة")
         SortMode.NEWEST -> t("Newest", "الأحدث")
-        SortMode.DEADLINE -> t("Deadline soonest", "الأقرب إغلاقاً")
+        SortMode.DEADLINE -> t("Closing first", "الأقرب إغلاقاً")
     }
 
     fun posted(p: Posted) = when (p) {

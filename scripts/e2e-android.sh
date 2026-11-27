@@ -13,7 +13,7 @@ start() { adb shell am start -n $PKG/.MainActivity "$@" > /dev/null; }
 
 start;                                   shot 01-home 45
 start --es tab search;                   shot 02-search 6
-adb shell input text "MEAL";             shot 03-search-meal 5
+adb shell input text "MEAL"; sleep 3; adb shell input keyevent 4; shot 03-search-meal 3
 start --es tab categories;               shot 04-categories 5
 start --es tab sources;                  shot 05-sources 5
 start --es tab settings;                 shot 06-settings 4
