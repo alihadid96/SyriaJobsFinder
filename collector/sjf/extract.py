@@ -124,7 +124,7 @@ def find_deadline(text: str, ref: date = None):
 # ---------------------------------------------------------------- fields
 _LABEL_TITLE = re.compile(
     r"^\s*[#*•\-]*\s*(?:job\s*title|position\s*title|position|vacancy|title|role|jop\s*title|job"
-    r"|المسمى الوظيفي|المسمي الوظيفي|اسم الوظيفه|اسم الوظيفة|عنوان الوظيفه|عنوان الوظيفة|الوظيفه|الوظيفة|الشاغر|المنصب)"
+    r"|المسمى الوظيفي|المسمي الوظيفي|المنصب الوظيفي|الشاغر الوظيفي|اسم الشاغر|عنوان الشاغر|المسمى|اسم الوظيفه|اسم الوظيفة|عنوان الوظيفه|عنوان الوظيفة|الوظيفه|الوظيفة|الشاغر|المنصب)"
     r"\s*[:：\-–]\s*(.{3,120})$", re.I | re.M)
 _LABEL_ORG = re.compile(
     r"^\s*[#*•\-]*\s*(?:organi[sz]ation|organi[sz]ation name|company|employer|agency|ngo|hiring organi[sz]ation"
@@ -199,21 +199,32 @@ _TITLE_PREFIX = re.compile(
     r"^(?:\(?\s*(?:اعاده نشر|إعادة نشر|re-?advertisement|readvertisement|readvertsiment|re-?posted|repost)\s*\)?\s*[-–:|]?\s*)"
     r"|^(?:اعلان توظيف|إعلان توظيف|اعلان شاغر وظيفي|إعلان شاغر وظيفي|اعلان عن شاغر وظيفي|إعلان عن شاغر وظيفي|اعلان وظيفي|إعلان وظيفي|"
     r"فرصه عمل|فرصة عمل|فرصه استشاريه|فرصة استشارية|شاغر وظيفي|job opportunity|vacancy announcement|vacancy|we are hiring|hiring)\s*[:：\-–|]*\s*", re.I)
-_BIMUSAMMA = re.compile(r"(?:بمسمى|بمسمّى|بمسمي|بعنوان|لشغل وظيفه|لشغل وظيفة|لشغل منصب|لوظيفه|لوظيفة)\s*[:：]?\s*[\"“«']?([^\n\"”»']{3,90})")
-_HAJA = re.compile(r"عن\s+(?:حاجتها|حاجته|رغبتها|رغبته)\s+(?:[إا]ل[ىي]\s+|لـ?|ب)?\s*(?:تعيين|توظيف|استقطاب|التعاقد مع)?\s*([^\n]{3,90})")
+_BIMUSAMMA = re.compile(r"(?:بمسمى|بمسمّى|بمسمي|بعنوان|لشغل وظيفه|لشغل وظيفة|لشغل منصب|لشغل شاغر|لشغل الشاغر|لشغل|لوظيفه|لوظيفة)\s*[:：]?\s*[\"“«']?([^\n\"”»']{3,90})")
+_HAJA = re.compile(r"عن\s+(?:حاجتها|حاجته|رغبتها|رغبته)\s+(?:[إا]ل[ىي]\s+|في\s+|لـ?|ب)?\s*(?:تعيين|توظيف|استقطاب|التعاقد مع|لتعاقد مع|تعاقد مع|لتوظيف)?\s*([^\n]{3,90})")
 _INVIS = re.compile(r"[\u200e\u200f\u202a-\u202e\u2066-\u2069]")
 
 
 def clean_title(t: str):
     if not t:
         return None
-    t = _INVIS.sub("", t)
+    t = _INVIS.sub(" ", t)
     for _ in range(3):
         t2 = _TITLE_PREFIX.sub("", _strip_line(t))
         if t2 == t:
             break
         t = t2
+    t = re.sub(r"^\s*(?:\d{1,2}\s*[-.)–]|\d\ufe0f?\u20e3|[•▪◾️🔹🔸⭕✅📌🔴🟢]+)\s*", "", t)
     t = _strip_line(t.strip("\"“”«»'"))
+    t = re.sub(r"^(?:position|title|job)\s*[:：]\s*", "", t, flags=re.I)
+    if t.startswith("(") and t.endswith(")") and t.count("(") == 1:
+        t = t[1:-1].strip()
+    for cut in ("، وذلك", ", وذلك", " وذلك ", " وفق ", "، وفق", " يتولى ", " وتتولى ", " حيث ", " بحيث "):
+        i = t.find(cut)
+        if i >= 6:
+            t = t[:i].rstrip(" ،,.-–")
+    if len(t) > 90:
+        m = re.search(r"[،,.;:–-]", t[40:90])
+        t = t[: 40 + m.start()] if m else t[:90].rsplit(" ", 1)[0]
     return t if len(t) >= 3 else None
 
 
@@ -242,12 +253,19 @@ def _title_score(line: str, idx: int) -> int:
         sc -= 4
     if re.fullmatch(r"[\d\W_]+", line):
         sc -= 10
+    if re.match(r"^(خبره|خبرة|ارفاق|وارفاق|مقابله|يجب|ان يكون|القدره|القدرة|اجاده|إجادة|معرفه|شهاده|حاصل|experience|ability|knowledge|must|minimum|degree|يفضل|المهام|المسؤوليات|الشروط|المؤهلات|المتطلبات|requirements|responsibilities)", n):
+        sc -= 6
+    if len(n.split()) == 1 and taxonomy.classify(line) != ["other"] and not any(contains_term(n, w) for w in _ROLE_NORM):
+        sc -= 4
     return sc - idx // 3
 
 
 def find_title(text: str):
-    text = _INVIS.sub("", text or "")
+    text = _INVIS.sub(" ", text or "")
     m = _LABEL_TITLE.search(text)
+    if m and clean_title(m.group(1)):
+        return clean_title(m.group(1))
+    m = re.search(r"(?im)\b(?:is|are)\s+(?:looking for|hiring|seeking|recruiting)\s*[:：]?\s*$\n+\s*(.{3,100})$", text)
     if m and clean_title(m.group(1)):
         return clean_title(m.group(1))
     m = _LOOKING_FOR.search(text)
@@ -287,7 +305,7 @@ def find_org(text: str):
     if m:
         return _strip_line(m.group(1))
     m = _LOOKING_FOR.search(text or "")
-    if m:
+    if m and normalize(m.group(1)) not in ("we", "we are", "our team", "our company", "نحن", "i", "company"):
         return _strip_line(m.group(1))
     m = _AR_ANNOUNCE.search(text or "")
     if m:

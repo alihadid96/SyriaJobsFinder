@@ -31,7 +31,7 @@ from .enrich import Llm, ocr_images
 
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SCHEMA = 1
-EXTRACTOR_VERSION = 2   # bump to re-extract everything with improved rules
+EXTRACTOR_VERSION = 3   # bump to re-extract everything with improved rules
 KEEP_EXPIRED_DAYS = 21
 KEEP_UNDATED_DAYS = 45
 MAX_FAILS_BEFORE_UNAVAILABLE = 3

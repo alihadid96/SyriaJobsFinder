@@ -31,7 +31,7 @@
       "case_sensitive": ["MEAL", "M&E", "MEL", "MEAL&"],
       "keywords": [
         "meal", "m&e", "monitoring", "evaluation", "accountability", "learning officer", "assessment", "research officer",
-        "data collection", "enumerator", "information management", "cfm", "feedback mechanism",
+        "data collection", "enumerator", "data collector", "جامع بيانات", "جامعي بيانات", "جمع بيانات", "information management", "cfm", "feedback mechanism",
         "رصد", "مراقبه وتقييم", "المتابعه والتقييم", "متابعه وتقييم", "تقييم", "مساءله", "المساءله", "جمع البيانات", "باحث ميداني",
         "عداد", "مسح"
       ]
@@ -102,7 +102,7 @@
       "id": "protection", "en": "Protection & Humanitarian", "ar": "الحماية والعمل الإنساني", "icon": "shield",
       "case_sensitive": ["GBV", "CP", "PSS", "PSEA"],
       "keywords": [
-        "protection", "child protection", "gbv", "gender based violence", "case worker", "case management", "case manager",
+        "protection", "child protection", "gbv", "gender based violence", "case worker", "case management", "case manager", "اداره حالات", "اداره الحالات", "ادارة الحالات", "case supervisor",
         "community mobilizer", "community mobiliser", "social worker", "protection monitor", "psychosocial", "pss", "psea",
         "community outreach", "outreach", "community center", "community centre", "مركز مجتمعي", "safeguarding", "legal aid", "community engagement", "cash and voucher", "livelihoods",
         "food security", "fsl", "humanitarian", "emergency response",
@@ -174,7 +174,7 @@
     {
       "id": "security", "en": "Security & Safety", "ar": "الأمن والسلامة", "icon": "security",
       "case_sensitive": [],
-      "keywords": ["security officer", "security assistant", "security & liaison", "security and liaison", "liaison officer", "security focal point", "security advisor", "security coordinator", "security focal", "security manager", "safety and security", "safety officer", "guard", "access officer", "humanitarian access", "مسؤول امن", "الامن والسلامه", "امن وسلامه", "حارس", "حراسه", "سلامه مهنيه"]
+      "keywords": ["security officer", "security assistant", "security & liaison", "security and liaison", "liaison officer", "security focal point", "مسؤول الامن", "الامن والاتصال", "امن واتصال", "الامن والسلامه", "safety & security", "field safety", "security advisor", "security coordinator", "security focal", "security manager", "safety and security", "safety officer", "guard", "access officer", "humanitarian access", "مسؤول امن", "الامن والسلامه", "امن وسلامه", "حارس", "حراسه", "سلامه مهنيه"]
     },
     {
       "id": "consultancy", "en": "Consultancy", "ar": "الاستشارات", "icon": "handshake",
