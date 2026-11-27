@@ -69,17 +69,15 @@ sources:
   # ---------------------------------------------------------- Syrian job sites
   # Enable after checking the site's terms and filling the CSS selectors.
   - id: job_sy
-    name: Job.sy
-    type: html
-    enabled: false
-    url: https://job.sy/
-    item: "CHANGE-ME"
-    title: "CHANGE-ME"
-    link: "a"
-    detail: true
+    name: Job.sy (SyriaJOB)
+    type: jobsy
+    enabled: true
+    interval_minutes: 60
+    details_per_run: 60
     reliability: public_page
     default_country: syria
-    note: Needs the site's permission / selectors before enabling.
+    public_url: https://www.job.sy/
+    note: Public vacancy pages by city, read without an account.
 
   - id: careers_sy
     name: Careers.sy

@@ -106,3 +106,31 @@ def test_llm_verify_never_invents():
     text = "Job title: Nurse\nDeadline: 10/12/2026"
     v = verify({"title": "Nurse", "organization": "WHO", "deadline": "2026-12-10", "experience_years": 5}, text)
     assert v == {"title": "Nurse", "deadline": "2026-12-10"}
+
+def test_jobsy_parsing():
+    from sjf.connectors.jobsy import parse_list, parse_view, JobSy
+    rows = parse_list(open(os.path.join(FIX, "jobsy", "list.html"), encoding="utf-8").read())
+    assert len(rows) >= 10 and rows[0]["id"].isdigit() and rows[0]["title"] and rows[0]["org"]
+    v = parse_view(open(os.path.join(FIX, "jobsy", "view.html"), encoding="utf-8").read())
+    assert v["job title"] == "Crafts Production Officer" and v["expiry date"] == "Dec 07, 2026"
+    assert v["to work for"] == "Turquoise Mountain" and v["city"] == "Damascus"
+
+    class H(base.Http):
+        def get(self, url, check_robots=True, **kw):
+            class R: pass
+            r = R(); r.headers = {}
+            if "forCity" in url:
+                name = "list.html" if "id=1" in url and "page" not in url else None
+                r.text = open(os.path.join(FIX, "jobsy", name), encoding="utf-8").read() if name else "<html></html>"
+            elif "view.php" in url:
+                r.text = open(os.path.join(FIX, "jobsy", "view.html"), encoding="utf-8").read()
+            else:
+                r.content = open(os.path.join(FIX, "jobsy", "req.pdf"), "rb").read()
+            return r
+    st = {}
+    posts = list(JobSy({"id": "job_sy", "details_per_run": 3}, H(), st).fetch())
+    assert len(posts) == 3
+    job, det = extract.extract(posts[0], {"id": "job_sy", "name": "Job.sy", "type": "jobsy"}, NOW)
+    assert job["deadline"] == "2026-12-07" and job["gov"] == "damascus" and job["org"] == "Turquoise Mountain"
+    assert job["emp_type"] == "full_time"
+    assert len(st["seen"]) == 3      # unfetched new vacancies are retried next run

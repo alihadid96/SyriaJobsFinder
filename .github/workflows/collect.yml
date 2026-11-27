@@ -1,11 +1,11 @@
 name: Collect jobs
 
-# Runs the collection engine on a schedule and publishes the job feed to the
-# `data` branch, which the Android app reads.
+# Keeps the job feed fresh: one long-running job collects every 15 minutes for
+# ~5.5 hours, publishes to the `data` branch after each pass, then starts the
+# next run of itself. The hourly cron only restarts the chain if it ever stops.
 on:
   schedule:
-    # off-peak minutes: GitHub often drops schedules that fire at :00/:15/:30/:45
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7 * * * *"
   workflow_dispatch:
     inputs:
       force:
@@ -14,22 +14,43 @@ on:
         default: false
   push:
     branches: [ main ]
-    paths: [ "collector/**", "shared/**", ".github/workflows/collect.yml" ]
-
-concurrency:
-  group: collector
-  cancel-in-progress: false
+    paths: [ "collector/**", "shared/**", "scripts/collect-loop.sh", ".github/workflows/collect.yml" ]
 
 permissions:
   contents: write
   actions: write
 
 jobs:
-  collect:
+  # On code changes: run the tests, then make sure a collector loop is running.
+  test:
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
-    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: collector/requirements.txt
+      - run: pip install -q -r collector/requirements.txt
+      - working-directory: collector
+        run: python -m pytest -q tests -p no:warnings
+      - name: Start a collector loop (queues behind a running one)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh api -X POST "repos/${{ github.repository }}/actions/workflows/collect.yml/dispatches" -f ref=main -f "inputs[force]=true"
+
+  collect:
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    concurrency:
+      group: collector
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
 
       - uses: actions/setup-python@v5
         with:
@@ -39,52 +60,24 @@ jobs:
 
       - name: Install dependencies (Python + OCR)
         run: |
-          pip install -r collector/requirements.txt
-          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara > /dev/null || echo "OCR unavailable this run"
+          pip install -q -r collector/requirements.txt
+          sudo apt-get install -y -qq tesseract-ocr tesseract-ocr-ara > /dev/null || echo "OCR unavailable"
 
-      - name: Collector tests
-        if: github.event_name == 'push'
-        working-directory: collector
-        run: python -m pytest -q tests -p no:warnings
-
-      - name: Restore collector state from the data branch
-        run: |
-          mkdir -p /tmp/prev
-          if git fetch --depth=1 origin data 2>/dev/null; then
-            git show origin/data:state.json > /tmp/prev/state.json || rm -f /tmp/prev/state.json
-          fi
-          ls -la /tmp/prev
-
-      - name: Run collector
-        working-directory: collector
+      - name: Collect every 15 minutes
         env:
+          GH_TOKEN: ${{ github.token }}
+          FORCE: ${{ inputs.force || 'false' }}
           RELIEFWEB_APPNAME: ${{ secrets.RELIEFWEB_APPNAME }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         run: |
-          ARGS="--out /tmp/feed"
-          [ -f /tmp/prev/state.json ] && ARGS="$ARGS --state /tmp/prev/state.json"
-          if [ "${{ github.event_name }}" = "push" ] || [ "${{ inputs.force }}" = "true" ]; then ARGS="$ARGS --force"; fi
-          python -m sjf.main $ARGS
+          git config user.name "syriajobs-collector"; git config user.email "actions@users.noreply.github.com"
+          ./scripts/collect-loop.sh
 
-      - name: Publish feed to the data branch
-        run: |
-          cd /tmp/feed
-          cat > README.md <<'MD'
-          # SyriaJobs Finder — public job feed
-          Generated automatically by the "Collect jobs" workflow. Do not edit.
-          `jobs.json` (listings), `meta.json` (sources), `d/<id>.json` (details), `stats.json` (analytics).
-          MD
-          git init -q -b data
-          git config user.name "syriajobs-collector"
-          git config user.email "actions@users.noreply.github.com"
-          git add -A
-          git commit -q -m "Feed $(date -u +%Y-%m-%dT%H:%MZ)"
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data:data
-          echo "Published $(python3 -c 'import json;print(json.load(open("meta.json"))["count"])') listings"
-
-      - name: Keep the schedule alive
-        # GitHub pauses scheduled workflows after 60 days without commits; re-enabling resets that timer.
-        if: github.event_name == 'schedule'
+      - name: Start the next loop
+        if: success()
         env:
           GH_TOKEN: ${{ github.token }}
-        run: gh api -X PUT "repos/${{ github.repository }}/actions/workflows/collect.yml/enable" || true
+        run: |
+          gh api -X POST "repos/${{ github.repository }}/actions/workflows/collect.yml/dispatches" -f ref=main || true
+          # keep scheduled workflows enabled (GitHub pauses them after 60 days without commits)
+          gh api -X PUT "repos/${{ github.repository }}/actions/workflows/collect.yml/enable" || true
