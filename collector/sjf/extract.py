@@ -554,7 +554,22 @@ def extract(raw: RawPost, src: dict, now: datetime = None):
     jid = job_id(raw.source_id, raw.native_id)
     city = None
     if loc_text:
-        city = _strip_line(loc_text.split(",")[0].split("،")[0].split("-")[0])[:60] or None
+        parts = [p.strip() for p in re.split(r"[,،\-–—/|()]", loc_text)]
+        drop = {"syria", "سوريا", "سوريه", "sy", "syrian arab republic", "north west syria", "northwest syria",
+                "north east syria", "northeast syria", "شمال غرب سوريا", "شمال شرق سوريا"}
+        gov_names = set()
+        if gov:
+            g = next((x for x in taxonomy.load()["governorates"] if x["id"] == gov), None)
+            if g:
+                gov_names = {normalize(g["en"]), normalize(g["ar"])}
+        for p_ in parts:
+            np_ = normalize(p_)
+            if not np_ or np_ in drop or np_ in gov_names or len(p_) > 40:
+                continue
+            if any(np_ in (normalize(n["en"]), normalize(n["ar"])) for n in taxonomy.load()["neighbors"]):
+                continue
+            city = _strip_line(p_)
+            break
 
     job = {
         "id": jid,

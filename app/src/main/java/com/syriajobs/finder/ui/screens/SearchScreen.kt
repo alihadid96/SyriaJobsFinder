@@ -59,7 +59,7 @@ fun SearchScreen(vm: MainViewModel, autoFocus: Boolean, openFilters: () -> Unit,
     val listState = rememberLazyListState()
 
     LaunchedEffect(autoFocus) { if (autoFocus && state.query.isEmpty() && state.filters.count == 0) runCatching { focus.requestFocus() } }
-    LaunchedEffect(state) { listState.scrollToItem(0) }
+    LaunchedEffect(results) { if (listState.firstVisibleItemIndex > 0 || listState.firstVisibleItemScrollOffset > 0) listState.scrollToItem(0) }
 
     Column(Modifier.fillMaxSize()) {
         Column(Modifier.padding(start = 14.dp, end = 14.dp, top = 12.dp)) {
