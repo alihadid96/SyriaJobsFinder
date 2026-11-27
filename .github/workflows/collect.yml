@@ -4,7 +4,8 @@ name: Collect jobs
 # `data` branch, which the Android app reads.
 on:
   schedule:
-    - cron: "*/15 * * * *"
+    # off-peak minutes: GitHub often drops schedules that fire at :00/:15/:30/:45
+    - cron: "7,22,37,52 * * * *"
   workflow_dispatch:
     inputs:
       force:
