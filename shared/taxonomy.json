@@ -1,0 +1,297 @@
+{
+  "version": 1,
+  "categories": [
+    {
+      "id": "it", "en": "IT & Technology", "ar": "تقنية المعلومات", "icon": "computer",
+      "case_sensitive": ["IT", "ICT"],
+      "keywords": [
+        "it officer", "it assistant", "it support", "it manager", "it specialist", "it coordinator", "it technician", "it engineer",
+        "information technology", "software", "developer", "programmer", "web developer", "mobile developer", "android developer",
+        "flutter", "full stack", "fullstack", "frontend", "front-end", "backend", "back-end", "devops", "network engineer",
+        "network administrator", "system administrator", "sysadmin", "helpdesk", "help desk", "database administrator", "dba",
+        "cybersecurity", "cyber security", "information security", "data analyst", "data scientist", "data engineer",
+        "machine learning", "artificial intelligence", "ai specialist", "ai engineer", "information management", "gis",
+        "تقنية المعلومات", "تكنولوجيا المعلومات", "مبرمج", "مطور", "برمجة", "مهندس شبكات", "شبكات", "دعم فني", "الدعم الفني",
+        "قواعد البيانات", "قاعدة بيانات", "امن المعلومات", "امن سيبراني", "الامن السيبراني", "محلل بيانات", "تحليل البيانات",
+        "علم البيانات", "ذكاء اصطناعي", "الذكاء الاصطناعي", "ادارة المعلومات", "معلوماتيه", "هندسه معلوماتيه", "تطوير تطبيقات",
+        "تطوير مواقع", "مصمم مواقع", "مهندس برمجيات"
+      ]
+    },
+    {
+      "id": "finance", "en": "Finance & Accounting", "ar": "المالية والمحاسبة", "icon": "payments",
+      "case_sensitive": [],
+      "keywords": [
+        "finance", "financial", "accountant", "accounting", "accounts", "budget", "grants finance", "auditor", "audit", "cashier",
+        "cash officer", "treasury", "payroll", "bookkeeper", "controller",
+        "محاسب", "محاسبه", "مالي", "ماليه", "الماليه", "مدقق", "تدقيق", "امين صندوق", "صندوق", "موازنه", "رواتب"
+      ]
+    },
+    {
+      "id": "meal", "en": "MEAL", "ar": "الرصد والتقييم", "icon": "insights",
+      "case_sensitive": ["MEAL", "M&E", "MEL", "MEAL&"],
+      "keywords": [
+        "meal", "m&e", "monitoring", "evaluation", "accountability", "learning officer", "assessment", "research officer",
+        "data collection", "enumerator", "information management", "cfm", "feedback mechanism",
+        "رصد", "مراقبه وتقييم", "المتابعه والتقييم", "متابعه وتقييم", "تقييم", "مساءله", "المساءله", "جمع البيانات", "باحث ميداني",
+        "عداد", "مسح"
+      ]
+    },
+    {
+      "id": "project", "en": "Project & Programme Management", "ar": "إدارة المشاريع والبرامج", "icon": "assignment",
+      "case_sensitive": [],
+      "keywords": [
+        "project manager", "project officer", "project assistant", "project coordinator", "programme manager", "program manager",
+        "programme officer", "program officer", "programme coordinator", "program coordinator", "field coordinator", "area manager",
+        "head of programme", "head of program", "country director", "deputy country director", "team leader", "field officer",
+        "مدير مشروع", "مدير مشاريع", "مسؤول مشروع", "مساعد مشروع", "منسق مشروع", "منسق مشاريع", "مدير برنامج", "منسق برنامج",
+        "مسؤول برنامج", "منسق ميداني", "مدير منطقه", "ادارة المشاريع", "اداره المشاريع"
+      ]
+    },
+    {
+      "id": "hr", "en": "Human Resources", "ar": "الموارد البشرية", "icon": "groups",
+      "case_sensitive": ["HR"],
+      "keywords": [
+        "human resources", "hr officer", "hr assistant", "hr manager", "hr coordinator", "recruitment", "talent acquisition",
+        "training officer", "personnel", "people and culture", "staff welfare",
+        "موارد بشريه", "الموارد البشريه", "توظيف", "شؤون الموظفين", "شؤون العاملين", "استقطاب"
+      ]
+    },
+    {
+      "id": "logistics", "en": "Logistics & Procurement", "ar": "اللوجستيات والمشتريات", "icon": "local_shipping",
+      "case_sensitive": [],
+      "keywords": [
+        "logistics", "logistic", "procurement", "supply chain", "warehouse", "storekeeper", "fleet", "distribution", "operations officer",
+        "operations manager", "purchasing", "purchaser", "inventory", "assets",
+        "لوجستي", "لوجستيات", "اللوجستيات", "مشتريات", "المشتريات", "سلسله التوريد", "مستودع", "مستودعات", "امين مستودع", "توزيع",
+        "اسطول", "عمليات", "مخازن", "مخزن"
+      ]
+    },
+    {
+      "id": "admin", "en": "Administration", "ar": "الإدارة والسكرتارية", "icon": "badge",
+      "case_sensitive": [],
+      "keywords": [
+        "administrative", "administration", "admin assistant", "admin officer", "office manager", "receptionist", "secretary",
+        "operations assistant", "office assistant", "data entry", "clerk",
+        "اداري", "اداريه", "سكرتير", "سكرتيره", "سكرتاريا", "موظف استقبال", "استقبال", "مدير مكتب", "ادخال بيانات", "مساعد اداري"
+      ]
+    },
+    {
+      "id": "engineering", "en": "Engineering", "ar": "الهندسة", "icon": "engineering",
+      "case_sensitive": ["WASH"],
+      "keywords": [
+        "civil engineer", "electrical engineer", "mechanical engineer", "architect", "structural", "engineer", "engineering",
+        "water and sanitation", "wash engineer", "wash officer", "renewable energy", "solar", "site engineer", "quantity surveyor",
+        "shelter", "construction", "infrastructure", "rehabilitation",
+        "مهندس", "مهندسه", "هندسه", "مهندس مدني", "مهندس كهرباء", "مهندس ميكانيك", "معماري", "مياه وصرف صحي", "طاقه متجدده",
+        "طاقه شمسيه", "انشاءات", "بنيه تحتيه", "ترميم", "مراقب فني"
+      ]
+    },
+    {
+      "id": "health", "en": "Health", "ar": "الصحة", "icon": "medical_services",
+      "case_sensitive": ["MHPSS"],
+      "keywords": [
+        "doctor", "physician", "medical", "nurse", "nursing", "pharmacist", "pharmacy", "midwife", "health officer", "public health",
+        "mental health", "psychologist", "psychiatrist", "medical coordinator", "clinic", "hospital", "nutrition", "laboratory",
+        "lab technician", "radiology", "dentist", "physiotherapist", "anesthesia", "icu", "health", "mhpss",
+        "طبيب", "طبيبه", "ممرض", "ممرضه", "تمريض", "صيدلاني", "صيدلانيه", "صيدليه", "قابله", "قابله قانونيه", "صحه", "الصحه",
+        "صحه عامه", "صحه نفسيه", "اخصائي نفسي", "مشفى", "مستشفى", "عياده", "تغذيه", "مخبر", "فني مخبر", "اشعه", "طبيب اسنان",
+        "علاج فيزيائي", "تخدير", "عنايه مركزه", "فني عنايه"
+      ]
+    },
+    {
+      "id": "protection", "en": "Protection & Humanitarian", "ar": "الحماية والعمل الإنساني", "icon": "shield",
+      "case_sensitive": ["GBV", "CP", "PSS", "PSEA"],
+      "keywords": [
+        "protection", "child protection", "gbv", "gender based violence", "case worker", "case management", "case manager",
+        "community mobilizer", "community mobiliser", "social worker", "protection monitor", "psychosocial", "pss", "psea",
+        "community outreach", "outreach", "safeguarding", "legal aid", "community engagement", "cash and voucher", "livelihoods",
+        "food security", "fsl", "humanitarian", "emergency response",
+        "حمايه", "الحمايه", "حمايه الطفل", "حمايه الطفوله", "عنف قائم على النوع", "العنف القائم على النوع الاجتماعي", "اداره حاله",
+        "مدير حاله", "عامل حاله", "عامل اجتماعي", "اخصائي اجتماعي", "مرشد اجتماعي", "دعم نفسي", "الدعم النفسي", "توعيه",
+        "مشاركه مجتمعيه", "تحشيد مجتمعي", "سبل العيش", "الامن الغذائي", "انساني", "استجابه طارئه"
+      ]
+    },
+    {
+      "id": "education", "en": "Education", "ar": "التعليم", "icon": "school",
+      "case_sensitive": [],
+      "keywords": [
+        "teacher", "education officer", "education coordinator", "education assistant", "trainer", "tutor", "instructor", "lecturer",
+        "facilitator", "education", "teaching", "school", "early childhood",
+        "معلم", "معلمه", "مدرس", "مدرسه", "استاذ", "مدرب", "مدربه", "تعليم", "التعليم", "تدريس", "ميسر", "ميسره", "محاضر", "رياض اطفال"
+      ]
+    },
+    {
+      "id": "communication", "en": "Communication & Media", "ar": "الاتصال والإعلام", "icon": "campaign",
+      "case_sensitive": [],
+      "keywords": [
+        "communication", "communications", "graphic designer", "designer", "translator", "translation", "interpreter", "media officer",
+        "content creator", "content writer", "copywriter", "journalist", "photographer", "videographer", "video editor", "social media",
+        "public relations",
+        "تواصل", "اتصال", "اعلام", "اعلامي", "مصمم", "مصمم جرافيك", "تصميم", "مترجم", "ترجمه", "صانع محتوى", "كاتب محتوى", "صحفي",
+        "مصور", "مونتاج", "مونتير", "سوشيال ميديا", "علاقات عامه"
+      ]
+    },
+    {
+      "id": "legal", "en": "Legal", "ar": "القانون", "icon": "gavel",
+      "case_sensitive": [],
+      "keywords": ["legal", "lawyer", "attorney", "legal officer", "legal advisor", "compliance", "محامي", "محاميه", "قانوني", "مستشار قانوني", "امتثال"]
+    },
+    {
+      "id": "research", "en": "Research", "ar": "البحث", "icon": "science",
+      "case_sensitive": [],
+      "keywords": ["research", "researcher", "research assistant", "analyst", "باحث", "باحثه", "بحث", "دراسات", "محلل"]
+    },
+    {
+      "id": "policy", "en": "Policy & Advocacy", "ar": "السياسات والمناصرة", "icon": "policy",
+      "case_sensitive": [],
+      "keywords": ["policy", "advocacy", "governance", "peacebuilding", "social cohesion", "سياسات", "مناصره", "حوكمه", "بناء السلام", "التماسك الاجتماعي"]
+    },
+    {
+      "id": "sales", "en": "Sales", "ar": "المبيعات", "icon": "storefront",
+      "case_sensitive": [],
+      "keywords": ["sales", "salesman", "sales representative", "business development", "account manager", "مبيعات", "المبيعات", "مندوب مبيعات", "مندوب", "بائع", "بائعه", "تطوير اعمال"]
+    },
+    {
+      "id": "marketing", "en": "Marketing", "ar": "التسويق", "icon": "trending_up",
+      "case_sensitive": [],
+      "keywords": ["marketing", "digital marketing", "seo", "brand", "تسويق", "التسويق", "تسويق الكتروني", "مسوق"]
+    },
+    {
+      "id": "customer_service", "en": "Customer Service", "ar": "خدمة العملاء", "icon": "support_agent",
+      "case_sensitive": [],
+      "keywords": ["customer service", "customer support", "call center", "call centre", "hotline", "خدمه العملاء", "مركز اتصال", "كول سنتر", "خط ساخن", "موظف خدمه"]
+    },
+    {
+      "id": "environment", "en": "Environment", "ar": "البيئة", "icon": "eco",
+      "case_sensitive": [],
+      "keywords": ["environment", "environmental", "climate", "waste management", "بيئه", "البيئه", "مناخ", "اداره النفايات"]
+    },
+    {
+      "id": "agriculture", "en": "Agriculture", "ar": "الزراعة", "icon": "agriculture",
+      "case_sensitive": [],
+      "keywords": ["agriculture", "agricultural", "agronomist", "veterinary", "veterinarian", "livestock", "farming", "زراعه", "زراعي", "مهندس زراعي", "طبيب بيطري", "بيطري", "ثروه حيوانيه"]
+    },
+    {
+      "id": "security", "en": "Security & Safety", "ar": "الأمن والسلامة", "icon": "security",
+      "case_sensitive": [],
+      "keywords": ["security officer", "security assistant", "security manager", "safety and security", "safety officer", "guard", "access officer", "humanitarian access", "مسؤول امن", "الامن والسلامه", "امن وسلامه", "حارس", "حراسه", "سلامه مهنيه"]
+    },
+    {
+      "id": "consultancy", "en": "Consultancy", "ar": "الاستشارات", "icon": "handshake",
+      "case_sensitive": [],
+      "keywords": ["consultant", "consultancy", "consulting", "expert", "استشاري", "استشاريه", "مستشار", "خبير"]
+    },
+    {
+      "id": "freelance", "en": "Freelance", "ar": "عمل حر", "icon": "work_outline",
+      "case_sensitive": [],
+      "keywords": ["freelance", "freelancer", "per task", "عمل حر", "فريلانس", "مستقل"]
+    },
+    {
+      "id": "internship", "en": "Internship", "ar": "تدريب داخلي", "icon": "emoji_people",
+      "case_sensitive": [],
+      "keywords": ["internship", "intern", "trainee", "graduate programme", "تدريب داخلي", "متدرب", "متدربه", "فرصه تدريب", "برنامج تدريبي للخريجين"]
+    },
+    {
+      "id": "driver_services", "en": "Drivers & Support Services", "ar": "السائقون والخدمات", "icon": "directions_car",
+      "case_sensitive": [],
+      "keywords": ["driver", "cleaner", "cook", "maintenance", "technician", "electrician", "plumber", "سائق", "عامل نظافه", "طباخ", "صيانه", "فني", "كهربائي", "مستخدم"]
+    },
+    {
+      "id": "other", "en": "Other", "ar": "أخرى", "icon": "more_horiz",
+      "case_sensitive": [],
+      "keywords": []
+    }
+  ],
+  "synonyms": [
+    ["accountant", "accounting", "محاسب", "محاسبه"],
+    ["officer", "موظف", "مسؤول"],
+    ["coordinator", "منسق", "منسقه"],
+    ["manager", "مدير", "مديره"],
+    ["assistant", "مساعد", "مساعده"],
+    ["engineer", "مهندس", "مهندسه"],
+    ["doctor", "physician", "طبيب", "طبيبه"],
+    ["nurse", "ممرض", "ممرضه"],
+    ["pharmacist", "صيدلاني", "صيدلانيه"],
+    ["midwife", "قابله"],
+    ["teacher", "معلم", "معلمه", "مدرس", "استاذ"],
+    ["trainer", "مدرب", "مدربه"],
+    ["translator", "interpreter", "مترجم", "مترجمه"],
+    ["driver", "سائق"],
+    ["guard", "حارس"],
+    ["developer", "programmer", "مطور", "مبرمج"],
+    ["designer", "مصمم", "مصممه"],
+    ["intern", "internship", "متدرب", "تدريب داخلي"],
+    ["volunteer", "متطوع", "تطوع"],
+    ["remote", "عن بعد"],
+    ["logistics", "لوجستي", "لوجستيات"],
+    ["procurement", "مشتريات"],
+    ["protection", "حمايه"],
+    ["education", "تعليم"],
+    ["health", "صحه"],
+    ["finance", "مالي", "ماليه"],
+    ["hr", "human resources", "موارد بشريه"],
+    ["sales", "مبيعات"],
+    ["marketing", "تسويق"],
+    ["lawyer", "legal", "محامي", "قانوني"],
+    ["social worker", "اخصائي اجتماعي", "عامل اجتماعي"],
+    ["case worker", "case manager", "مدير حاله", "عامل حاله"],
+    ["architect", "معماري"],
+    ["secretary", "سكرتير", "سكرتيره"],
+    ["receptionist", "استقبال"],
+    ["data entry", "ادخال بيانات"],
+    ["security", "امن"],
+    ["consultant", "استشاري", "مستشار"],
+    ["researcher", "باحث"],
+    ["meal", "m&e", "monitoring and evaluation", "رصد وتقييم", "متابعه وتقييم"],
+    ["it", "information technology", "تقنيه المعلومات", "تكنولوجيا المعلومات"],
+    ["warehouse", "مستودع", "مخزن"],
+    ["cashier", "امين صندوق"],
+    ["psychologist", "اخصائي نفسي"],
+    ["sanitation", "wash", "مياه وصرف صحي"],
+    ["damascus", "دمشق", "الشام"],
+    ["aleppo", "حلب"],
+    ["homs", "حمص"],
+    ["hama", "حماه"],
+    ["latakia", "lattakia", "اللاذقيه"],
+    ["tartus", "tartous", "طرطوس"],
+    ["idlib", "idleb", "ادلب"],
+    ["daraa", "dara'a", "درعا"],
+    ["suwayda", "sweida", "as-suwayda", "السويداء"],
+    ["deir ez-zor", "deir-ez-zor", "deir ezzor", "deir al-zor", "دير الزور"],
+    ["raqqa", "ar-raqqa", "الرقه"],
+    ["hasakah", "al-hasakah", "hasakeh", "الحسكه"],
+    ["qamishli", "qamishly", "القامشلي"],
+    ["quneitra", "القنيطره"]
+  ],
+  "governorates": [
+    {"id": "damascus", "en": "Damascus", "ar": "دمشق", "aliases": ["damascus", "دمشق", "الشام", "dimashq"]},
+    {"id": "rural_damascus", "en": "Rural Damascus", "ar": "ريف دمشق", "aliases": ["rural damascus", "rif dimashq", "rif damascus", "damascus countryside", "ريف دمشق", "douma", "دوما", "jaramana", "جرمانا", "qudsaya", "قدسيا", "darayya", "داريا", "yabroud", "يبرود", "al-nabk", "nabk", "النبك", "qatana", "قطنا", "sahnaya", "صحنايا", "kiswah", "الكسوه", "zabadani", "الزبداني", "harasta", "حرستا", "sayyida zaynab", "السيده زينب", "eastern ghouta", "الغوطه"]},
+    {"id": "aleppo", "en": "Aleppo", "ar": "حلب", "aliases": ["aleppo", "halab", "حلب", "azaz", "a'zaz", "اعزاز", "al-bab", "al bab", "الباب", "afrin", "عفرين", "jarablus", "جرابلس", "manbij", "منبج", "atarib", "الاتارب", "kobani", "ain al-arab", "عين العرب", "mare'", "مارع", "akhtarin", "اخترين"]},
+    {"id": "homs", "en": "Homs", "ar": "حمص", "aliases": ["homs", "حمص", "palmyra", "tadmur", "تدمر", "qusayr", "القصير", "talkalakh", "تلكلخ", "rastan", "الرستن", "talbiseh", "تلبيسه"]},
+    {"id": "hama", "en": "Hama", "ar": "حماة", "aliases": ["hama", "حماه", "salamiyah", "salamieh", "السلميه", "masyaf", "مصياف", "suqaylabiyah", "السقيلبيه", "mhardeh", "محرده"]},
+    {"id": "latakia", "en": "Latakia", "ar": "اللاذقية", "aliases": ["latakia", "lattakia", "اللاذقيه", "jableh", "جبله", "qardaha", "القرداحه"]},
+    {"id": "tartus", "en": "Tartus", "ar": "طرطوس", "aliases": ["tartus", "tartous", "طرطوس", "baniyas", "بانياس", "safita", "صافيتا"]},
+    {"id": "idlib", "en": "Idlib", "ar": "إدلب", "aliases": ["idlib", "idleb", "ادلب", "sarmada", "سرمدا", "dana", "الدانا", "harem", "حارم", "ariha", "اريحا", "maarat", "معره النعمان", "jisr al-shughur", "جسر الشغور", "salqin", "سلقين", "atmeh", "اطمه", "kafr takharim", "كفر تخاريم", "sarmin", "سرمين"]},
+    {"id": "daraa", "en": "Daraa", "ar": "درعا", "aliases": ["daraa", "dara'a", "deraa", "درعا", "izraa", "ازرع", "nawa", "نوى", "busra", "بصرى"]},
+    {"id": "suwayda", "en": "As-Suwayda", "ar": "السويداء", "aliases": ["suwayda", "sweida", "sweida'", "as-suwayda", "al-suwayda", "السويداء", "shahba", "شهبا", "salkhad", "صلخد"]},
+    {"id": "deir_ez_zor", "en": "Deir ez-Zor", "ar": "دير الزور", "aliases": ["deir ez-zor", "deir-ez-zor", "deir ezzor", "deir al-zor", "deir el-zor", "deir ez zor", "دير الزور", "mayadin", "الميادين", "bukamal", "abu kamal", "البوكمال"]},
+    {"id": "raqqa", "en": "Raqqa", "ar": "الرقة", "aliases": ["raqqa", "ar-raqqa", "al-raqqa", "rakka", "الرقه", "tabqa", "الطبقه", "tal abyad", "تل ابيض"]},
+    {"id": "hasakah", "en": "Al-Hasakah", "ar": "الحسكة", "aliases": ["hasakah", "al-hasakah", "hasakeh", "hassakeh", "al hasakah", "الحسكه", "qamishli", "qamishly", "القامشلي", "amuda", "عامودا", "ras al-ain", "ras al ain", "راس العين", "derik", "al-malikiyah", "المالكيه", "ديريك"]},
+    {"id": "quneitra", "en": "Quneitra", "ar": "القنيطرة", "aliases": ["quneitra", "القنيطره"]}
+  ],
+  "neighbors": [
+    {"id": "turkey", "en": "Turkey", "ar": "تركيا", "aliases": ["turkey", "türkiye", "turkiye", "تركيا", "gaziantep", "عنتاب", "غازي عنتاب", "istanbul", "اسطنبول", "hatay", "هاتاي", "antakya", "انطاكيا", "sanliurfa", "urfa", "اورفا", "ankara", "انقره", "kilis", "كلس", "reyhanli", "الريحانيه", "mersin", "مرسين"]},
+    {"id": "lebanon", "en": "Lebanon", "ar": "لبنان", "aliases": ["lebanon", "لبنان", "beirut", "بيروت", "tripoli, lebanon", "bekaa", "البقاع", "zahle", "زحله"]},
+    {"id": "jordan", "en": "Jordan", "ar": "الأردن", "aliases": ["jordan", "الاردن", "amman", "عمان الاردن", "irbid", "اربد", "mafraq", "المفرق", "zaatari", "الزعتري"]},
+    {"id": "iraq", "en": "Iraq", "ar": "العراق", "aliases": ["iraq", "العراق", "erbil", "اربيل", "baghdad", "بغداد", "duhok", "dohuk", "دهوك", "sulaymaniyah", "السليمانيه", "mosul", "الموصل"]}
+  ],
+  "syria_aliases": ["syria", "syrian arab republic", "سوريا", "سوريه", "الجمهوريه العربيه السوريه", "northwest syria", "north west syria", "northeast syria", "north east syria", "nes", "nws", "شمال غرب سوريا", "شمال شرق سوريا", "شمال سوريا", "whole of syria"],
+  "org_lists": {
+    "un": ["united nations", "undp", "unhcr", "unicef", "who", "world health organization", "wfp", "world food programme", "fao", "unops", "unfpa", "unrwa", "iom", "international organization for migration", "ocha", "un women", "unesco", "ilo", "unido", "un-habitat", "unhabitat", "unmas", "ohchr", "undss", "escwa", "unv", "un volunteers", "unaids", "itc", "world bank", "مفوضيه الامم المتحده", "الامم المتحده", "برنامج الاغذيه العالمي", "اليونيسف", "منظمه الصحه العالميه", "برنامج الامم المتحده الانمائي", "المنظمه الدوليه للهجره"],
+    "ingo": ["norwegian refugee council", "nrc", "danish refugee council", "drc", "international rescue committee", "irc", "save the children", "care international", "care ", "acted", "mercy corps", "oxfam", "world vision", "international medical corps", "imc", "medecins sans frontieres", "médecins sans frontières", "msf", "doctors without borders", "humanity & inclusion", "humanity and inclusion", "handicap international", "relief international", "solidarites international", "solidarités international", "action contre la faim", "action against hunger", "acf", "goal", "concern worldwide", "islamic relief", "medair", "people in need", "malteser", "welthungerhilfe", "caritas", "premiere urgence", "première urgence", "samaritan's purse", "intersos", "terre des hommes", "plan international", "danish church aid", "norwegian church aid", "johanniter", "cesvi", "weworld", "coopi", "zoa", "tearfund", "qatar charity", "irc ", "gord", "chemonics", "dai global", "creative associates", "mentor initiative", "samaritans", "adra", "first aid", "fhi 360"],
+    "intl_org": ["icrc", "international committee of the red cross", "ifrc", "international federation of red cross", "اللجنه الدوليه للصليب الاحمر", "oecd", "european union", "giz", "usaid", "fcdo", "echo"],
+    "local_ngo": ["syrian arab red crescent", "sarc", "الهلال الاحمر العربي السوري", "syria relief", "violet", "بنفسج", "shafak", "شفق", "ihsan", "احسان", "uossm", "sams", "syrian american medical society", "white helmets", "syria civil defence", "الدفاع المدني", "hand in hand for aid", "hihfad", "takaful al sham", "تكافل الشام", "maram", "مرام", "ataa", "عطاء", "syrian forum", "المنتدى السوري", "bahar", "بهار", "kesh malek", "مداد", "رواد", "الرواد", "molham", "ملهم", "syrian trust", "الامانه السوريه", "basmeh", "بسمه وزيتونه", "mercy without limits", "عطاء بلا حدود", "watan", "وطن", "orient", "اورينت", "منظمه", "جمعيه", "مؤسسه"],
+    "government": ["ministry", "وزاره", "municipality", "بلديه", "governorate", "محافظه", "council", "مجلس", "directorate", "مديريه", "government", "حكومه", "الهيئه العامه"],
+    "agency": ["recruitment agency", "staffing", "headhunter", "مكتب توظيف", "شركه توظيف"]
+  }
+}

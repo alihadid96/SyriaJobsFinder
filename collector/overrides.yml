@@ -1,0 +1,22 @@
+# Manual corrections, applied on every collector run.
+#
+# Fix a listing (the id is shown in the app under "Report incorrect information"):
+# jobs:
+#   3f2a9c0d1b7e4a:
+#     cats: [meal, project]
+#     title: "MEAL Officer"
+#     deadline: "2026-12-15"
+#   9a8b7c6d5e4f3a:
+#     hide: true            # remove a wrong or suspicious ad
+#
+# Force two listings to be treated as the same vacancy:
+# same:
+#   - [3f2a9c0d1b7e4a, 9a8b7c6d5e4f3a]
+#
+# Mark an uncertain match as different vacancies:
+# different:
+#   - [3f2a9c0d1b7e4a, 1234567890abcd]
+
+jobs: {}
+same: []
+different: []

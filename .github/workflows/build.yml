@@ -1,0 +1,105 @@
+name: Build APK
+
+on:
+  push:
+    branches: [ main ]
+    paths-ignore: [ "collector/sources.yml", "collector/overrides.yml", "**.md" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Collector tests
+        run: |
+          pip install -q -r collector/requirements.txt
+          cd collector && python -m pytest -q tests -p no:warnings
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          validate-wrappers: false
+
+      - name: Unit tests
+        run: ./gradlew --no-daemon :app:testReleaseUnitTest
+
+      - name: Assemble release APK
+        run: ./gradlew --no-daemon :app:assembleRelease
+
+      - name: Verify APK
+        run: |
+          set -e
+          APK=$(ls app/build/outputs/apk/release/*.apk | head -1)
+          BT=$(ls -d $ANDROID_HOME/build-tools/* | sort -V | tail -1)
+          $BT/apksigner verify --print-certs "$APK" | head -3
+          $BT/aapt2 dump badging "$APK" | head -3
+          mkdir -p dist && cp "$APK" dist/SyriaJobsFinder.apk && ls -la dist
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: SyriaJobsFinder-APK
+          path: dist/*.apk
+
+  e2e:
+    name: On-device test (Android emulator)
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: SyriaJobsFinder-APK
+          path: dist
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Run app on emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none -no-snapshot
+          script: ./scripts/e2e-android.sh
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: e2e-screenshots
+          path: e2e/
+
+  release:
+    needs: [build, e2e]
+    if: always() && needs.build.result == 'success'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: SyriaJobsFinder-APK
+          path: dist
+      - name: Publish release
+        env:
+          E2E: ${{ needs.e2e.result }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          VER=$(grep -oP 'versionName = "\K[^"]+' app/build.gradle.kts)
+          gh release create "v$VER-build${{ github.run_number }}" dist/SyriaJobsFinder.apk \
+            --title "SyriaJobs Finder $VER (build ${{ github.run_number }})" \
+            --notes "Automated build from ${{ github.sha }}. On-device emulator test: $E2E. Install SyriaJobsFinder.apk." \
+            --target "${{ github.sha }}"
