@@ -36,6 +36,8 @@ while :; do
       git config user.email "actions@users.noreply.github.com"
       git add -A && git commit -q -m "Feed $(date -u +%Y-%m-%dT%H:%MZ)"
       git push -q --force "$REPO_URL" data:data && echo "published $(python3 -c 'import json;print(json.load(open("meta.json"))["count"])') listings"
+      # refresh the jsDelivr mirror the app falls back to (it caches branches for hours otherwise)
+      for f in meta.json jobs.json; do curl -s -m 20 "https://purge.jsdelivr.net/gh/${GITHUB_REPOSITORY}@data/$f" > /dev/null || true; done
     )
   else
     echo "collector pass failed; keeping previous feed"

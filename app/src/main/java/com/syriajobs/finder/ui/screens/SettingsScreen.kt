@@ -99,8 +99,12 @@ fun SettingsScreen(vm: MainViewModel) {
         }
         Group(s.t("Data", "البيانات")) {
             Text(s.t("${jobs.size} jobs saved for offline use", "${jobs.size} وظيفة محفوظة للاستخدام دون اتصال"))
-            Text(s.t("Last update: ", "آخر تحديث: ") + s.relative(settings.lastSync), style = MaterialTheme.typography.bodySmall,
+            Text(s.t("Last check: ", "آخر فحص: ") + s.relative(settings.lastSync), style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant)
+            Text(s.t("Job list published: ", "تاريخ نشر قائمة الوظائف: ") + s.relative(com.syriajobs.finder.domain.Job.parseTime(settings.feedTime) ?: 0L),
+                style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
+            val srcCounts = sources.filter { it.enabled }.joinToString(" · ") { "${it.name.substringBefore(" (")}: ${it.count}" }
+            if (srcCounts.isNotEmpty()) Text(srcCounts, style = MaterialTheme.typography.bodySmall, color = MaterialTheme.colorScheme.onSurfaceVariant)
             TextButton(onClick = { vm.refresh(force = true) }) { Text(s.t("Update now", "تحديث الآن")) }
         }
         Group(s.t("About", "حول التطبيق")) {

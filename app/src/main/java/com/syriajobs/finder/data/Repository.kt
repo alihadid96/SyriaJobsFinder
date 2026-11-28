@@ -42,6 +42,8 @@ class Repository(private val ctx: Context, val taxonomy: Taxonomy) {
         .connectTimeout(20, TimeUnit.SECONDS)
         .readTimeout(60, TimeUnit.SECONDS)
         .retryOnConnectionFailure(true)
+        // always revalidate with the server (cheap 304 when unchanged) so a cached copy never hides new jobs
+        .addInterceptor { chain -> chain.proceed(chain.request().newBuilder().header("Cache-Control", "no-cache").build()) }
         .build()
 
     private fun api(base: String): FeedApi = Retrofit.Builder()

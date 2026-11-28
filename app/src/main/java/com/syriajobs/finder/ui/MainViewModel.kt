@@ -61,6 +61,11 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         }
     }
 
+    /** Called whenever the app comes to the foreground. */
+    fun refreshIfStale() = viewModelScope.launch {
+        if (System.currentTimeMillis() - repo.settings.current().lastSync > 10 * 60_000) refresh()
+    }
+
     fun refresh(force: Boolean = false) {
         if (syncing.value) return
         viewModelScope.launch {
